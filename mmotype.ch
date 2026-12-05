@@ -231,6 +231,14 @@ cur_loc=zero_octa;
 @.Increment...too large@>
 @z
 
+@x [20] l.266 Fix from MMIX home.
+   for (j=z;j>0;j--) read_tet();
+   cur_file=y;
+@y
+   cur_file=y;
+   for (j=z;j>0;j--) read_tet();
+@z
+
 @x [20] l.281 Simpler code.
      *p=buf[0];@+*(p+1)=buf[1];@+*(p+2)=buf[2];@+*(p+3)=buf[3];
 @y

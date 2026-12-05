@@ -158,14 +158,34 @@ static coroutine *queuelist(int);
 @x [39]
   print_cache_locks(ITcache);
 @y
-  @+ print_cache_locks(ITcache);
+  @+ print_cache_locks(ITcache); @+
+@z
+
+@x [39]
+  print_cache_locks(Icache);
+  print_cache_locks(Dcache);
+@y
+  print_cache_locks(Icache); @+
+  print_cache_locks(Dcache); @+
+@z
+
+@x [40]
+typedef struct specnode_struct specnode;
+@y
+@+typedef struct specnode_struct specnode;
+@z
+
+@x [43]
+    printf(">");@+ print_specnode_id(s.p->addr);
+@y
+    @+printf(">");@+ print_specnode_id(s.p->addr);@+
 @z
 
 @x [44]
-An actual hardware implementation of \MMIX\ wouldn't need all the information
+the address of the subsequent instruction.
 @y
-\ifx\undefined\eightpoint\else\vbox to2cm{}\fi
-An actual hardware implementation of \MMIX\ wouldn't need all the information
+the address of the subsequent instruction.
+\ifx\undefined\eightpoint \else \vskip5mm \fi
 @z
 
 @x [47]

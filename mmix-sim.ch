@@ -495,6 +495,11 @@ void print_line(k)
 void print_line(
   int k)
 @z
+@x [45] l.1153 Fix from MMIX home.
+  char buf[11];
+@y
+  char buf[17];
+@z
 @x [45] l.1157 Avoid compiler warning.
   sprintf(buf,"%d:    ",k);
 @y
@@ -1682,11 +1687,13 @@ case LDVTS: case LDVTSI: privileged_inst: strcpy(lhs,"!privileged");
  g[rXX].h=sign_bit, g[rXX].l=inst;
  g[rYY]=y, g[rZZ]=z;
  z.h=0, z.l=zz;
+ a=incr(b,8);
 @y
  g[rXX]=(octa){sign_bit, inst};
 @:g}{\|g (global registers)@>
  g[rYY]=y, g[rZZ]=z;
  z=(octa){0, zz};
+ b.l&=-8; a=incr(b,8);
 @z
 
 @x [108] l.2395 Decouple 'mixins'.
@@ -1870,11 +1877,19 @@ inst_ptr=z=g[rW];
 @:g}{\|g (global registers)@>
 @z
 
-@x [127] l.2657 Global and local registers.
+@x [127] l.2656 Global and local registers.
+  sclock=incr(sclock,info[op].oops); /* clock goes up by 1 for each $\upsilon$ */
   if ((!(loc.h&sign_bit)||(g[rU].h&0x8000)) &&@|
 @y
+  sclock.l+=info[op].oops; /* clock goes up by 1 for each $\upsilon$ */
   if ((!(loc.h&sign_bit)||(g[rU].h&0x8000)) &&@|
 @:g}{\|g (global registers)@>
+@z
+
+@x [131] l.2712 Fix from MMIX home.
+if (lhs[0]=='!') printf("%s instruction!\n",lhs+1); /* privileged or illegal */
+@y
+if (lhs[0]=='!') { printf("%s instruction!\n",lhs+1); lhs[0]=0; } /* privileged or illegal */
 @z
 
 @x [131] l.2718 Global and local registers.
@@ -2029,11 +2044,22 @@ void scan_option(
   bool usage) /* should we exit with usage note if unrecognized? */
 @z
 
-@x [143] l.2967 GCC warning
+@x [143] l.2956 Fix from MMIX home.
+ case 'e':@+if (!*(arg+1)) tracing_exceptions=0xff;
+  else if (sscanf(arg+1,"%x",&tracing_exceptions)!=1) tracing_exceptions=0;
+@y
+ case 'e':@+if (!*(arg+1)) tracing_exceptions=0xff00;
+  else if (sscanf(arg+1,"%x",&tracing_exceptions)==1) tracing_exceptions<<=8;
+  else  tracing_exceptions=0;
+@z
+
+@x [143] l.2967 GCC warning. Fix from MMIX home.
  case 'P': profiling=true;@+return;
+ case 'v': trace_threshold=0xffffffff;@+ tracing_exceptions=0xff;
 @y
   @=/* fall through */@>@;
  case 'P': profiling=true;@+return;
+ case 'v': trace_threshold=0xffffffff;@+ tracing_exceptions=0xff00;
 @z
 
 @x [143] l.2987 Change from MMIX home.
@@ -2128,10 +2154,14 @@ octa scan_hex(
   if (k<32) @<Set \9{g}|g[k]=val| only if permissible@>;
 @z
 
-@x [158] l.3259 Sort name of section.
+@x [158] l.3259 Sort name of section. Fix from MMIX home.
 @<Set |g[k]=val| only if permissible@>=
+if (k>=9 && k!=rI) {
+  if (k<=19) break;
 @y
 @<Set \9{g}|g[k]=val| only if permissible@>=
+if (k>=rN && k!=rI) {
+  if (k<rG) break;
 @z
 
 @x [158] l.3266 Change from MMIX home.

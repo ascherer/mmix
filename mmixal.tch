@@ -1,8 +1,6 @@
 @x [0]
 \input pdfwebtocfront
 @y
-\input ushyphex
-
 \ifx\undefined\pdfpagewidth \else
 \pdfpagewidth=\pagewidth \advance\pdfpagewidth by 1in
 \pdfpageheight=\fullpageheight \advance\pdfpageheight by 1in
@@ -732,11 +730,10 @@ while (*p) { @+
 @$equiv {MMIXAL}82 \&{octa}@>
 @$link {MMIXAL}58 \&{sym\_node} ${}{*}{}$@>
 @z
-
-@x [111]
-@ @<Find the symbol table node, |pp|@>=
+@x [109]
+  sym_node *new_link=DEFINED;
 @y
-@r @ @<Find the symbol table node, |pp|@>=
+@+sym_node *new_link=DEFINED;
 @z
 
 @x [112]

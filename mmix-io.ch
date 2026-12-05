@@ -412,9 +412,10 @@ octa mmix_fputws(
   octa o=zero_octa;
 @z
 
-@x [20] l.331 Use standard 'bool'.
+@x [20] l.331 Use standard 'bool'. Fix from MMIX home.
   while (1) {
 @y
+  string.l&=-2;
   while (true) {
 @z
 

@@ -872,6 +872,14 @@ static void bignum_times_ten(
   bignum *f)
 @z
 
+@x [60] l.1131 Fix from MMIX home.
+  *p=carry;
+  if (carry) f->a--;
+@y
+  if (carry)
+  { f->a--; f->dat[f->a]=carry;}
+@z
+
 @x [61] l.1140 C99 prototypes for C2x.
 static int bignum_compare(f,g)
   bignum *f,*g;
@@ -999,12 +1007,26 @@ register int zeros=0; /* leading zeros removed after decimal point */
   exp=-99999;@+ goto packit;
 @z
 
+@x [79] l.1485 Fix from MMIX home.
+if (x<0) {
+@y
+if (x<24) {
+@z
+
 @x [82] l.1515 C99 prototypes for C2x.
 static void bignum_double(f)
   bignum *f;
 @y
 static void bignum_double(
   bignum *f)
+@z
+
+@x [82] l.1524 Fix from MMIX home.
+  *p=carry;
+  if (carry) f->a--;
+@y
+  if (carry)
+  { f->a--; f->dat[f->a]=carry;}
 @z
 
 @x [85] l.1578 C99 prototypes for C2x.

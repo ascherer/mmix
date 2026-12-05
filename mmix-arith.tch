@@ -9,8 +9,8 @@
 
 \ifpdf \ifx\undefined\eightpoint \input pdfwebtocfront \else
 {\eightpoint \let\ninett=\eighttt \editorsnote \vskip7mm}
-\def\contentspagenumber{64}
-\pageno=65
+\def\contentspagenumber{66}
+\pageno=67
 \fi \fi
 @z
 
@@ -180,10 +180,22 @@ by $10^{9k}$, for $36\ge k\ge-120$.
   @+ register tetra *p,*q; register int x,carry;
 @z
 
-@x [88]
-@ To convert floating point to fixed point, we use |fixit|.
+@x [82]
+  { f->a--; f->dat[f->a]=carry;}
 @y
-@r @ To convert floating point to fixed point, we use |fixit|.
+  {@+f->a--;@+f->dat[f->a]=carry;@+}
+@z
+
+@x [85]
+  octa yf,zf;
+@y
+@+octa yf,zf;
+@z
+
+@x [86]
+  octa xf,zf;
+@y
+@+octa xf,zf;
 @z
 
 @x [91]
@@ -197,6 +209,12 @@ by $10^{9k}$, for $36\ge k\ge-120$.
   else@+switch (zt) {
 @y
   else switch (zt) {
+@z
+
+@x [93]
+  octa x,xf,yf,zf;
+@y
+@+octa x,xf,yf,zf;
 @z
 
 @x [94]

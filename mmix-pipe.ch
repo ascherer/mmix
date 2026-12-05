@@ -1,3 +1,10 @@
+@x [0] l.2 Fix from MMIX home.
+@i boilerplate.w %<< legal stuff: PLEASE READ IT BEFORE MAKING ANY CHANGES!
+
+@y
+@i boilerplate.w %<< legal stuff: PLEASE READ IT BEFORE MAKING ANY CHANGES!
+@z
+
 @x [0] l.10 Use standard C99 type.
 @s bool normal @q unreserve a C++ keyword @>
 @y
@@ -276,7 +283,7 @@ It will return the value of register |g[255].l| when executing a
 @<External routines@>=
 int MMIX_silent(void)
 {
-  octa breakpoint;@+@t}\6{@>
+  octa breakpoint=neg_one;@+@t}\6{@>
   @<Local variables@>;@#
   while (true) {
     @<Perform one machine cycle@>;
@@ -952,6 +959,13 @@ for (func* u=funit;u<=funit+funit_count;u++)
 @ @<Determine the flags, |f|, and the internal opcode, |i|@>=
 @z
 
+@x [81] l.1689 Fix from MMIX home.
+  if (cool->op==SAVE) @<Get ready for the next step of \.{SAVE}@>@;
+@y
+  if (cool->op==POP && cool->i==or) head->inst-=0x10000;  /* decrease X field of \.{POP} */
+  else if (cool->op==SAVE) @<Get ready for the next step of \.{SAVE}@>@;
+@z
+
 @x [83] l.1745 Private variable.
 unsigned char flags[256]={@|@t\1\1@>
 @y
@@ -1301,6 +1315,11 @@ rename_regs-=(cool->ren_x?1:0)+(cool->ren_a?1:0);
 @<Insert an instruction to decrease gamma@>=
 @y
 @<Insert \9{a}an instruction to decrease gamma@>=
+@z
+
+@x [114] l.2187 Fix from MMIX home.
+      head->inst-=0x10000; /* decrease X field of \.{POP} in fetch buffer */
+@y
 @z
 
 @x [114] l.2189 Global and local registers.
@@ -1663,6 +1682,12 @@ static bool stack_overflow; /* stack overflow not yet reported */
 if (bp_table) {@+register int reversed,h,h_up,h_down;
 @y
 if (bp_table) {@+register int reversed,h,h_up,h_down,m;
+@z
+
+@x [153] l.2933 Fix from MMIX home.
+bp_npower=1<<(bp_n-1); /* $2^{n-1}$, the sign bit of an $n$-bit number */
+@y
+bp_npower=bp_n>0?1<<(bp_n-1):0; /* $2^{n-1}$, the sign bit of an $n$-bit number */
 @z
 
 @x [154] l.2936 Private variables.
@@ -3290,6 +3315,12 @@ case wdif: data->x.o=(octa){wyde_diff(data->y.o.h,data->z.o.h),
 @y
              data->x.o.l=data->y.o.l-data->z.o.l;
    break;
+@z
+
+@x [345] l.6139 Fix from MMIX home.
+    data->x.o=data->z.o, data->b.p=NULL;
+@y
+    data->x.o=data->z.o, data->b.p=NULL, data->b.o=(octa){0,1};
 @z
 
 @x [346] l.6151 Move to MMIX-ARITH.

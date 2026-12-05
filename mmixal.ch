@@ -4,6 +4,7 @@
 \fi
 
 \input pdfwebtocfront
+\input ushyphex
 
 @z
 
@@ -1370,6 +1371,12 @@ bypass:@;
   err("improper local label `%s'",lab_field);
 @z
 
+@x [103] l.2631 Fix from MMIX home.
+for (p++;isspace(*p);p++);
+@y
+while (isspace(*p)) p++;
+@z
+
 @x [104] l.2640 Variadic macro for error reporting.
 if (!isspace(*p) && *p && op_field[0]) derr("opcode syntax error at `%c'",*p);
 @y
@@ -1408,6 +1415,7 @@ if (!(pp=trie_search(op_root,op_field)->sym)) {
 @x [109] l.2734 Variadic macro for error reporting.
       if (pp->serial) derr("symbol `%s' is already defined",lab_field);
 @y
+      cur_loc=acc;
       if (pp->serial) err("symbol `%s' is already defined",lab_field);
 @z
 
@@ -1415,6 +1423,12 @@ if (!(pp=trie_search(op_root,op_field)->sym)) {
       derr("*redefinition of predefined symbol `%s'",lab_field);
 @y
       err("*redefinition of predefined symbol `%s'",lab_field);
+@z
+
+@x [109] l.2742 Fix from MMIX home.
+    if (new_link==REGISTER) err("future reference cannot be to a register");
+@y
+    if (new_link==REGISTER) {cur_loc=acc; err("future reference cannot be to a register");}
 @z
 
 @x [109] l.2744 CWEB behavior changed between versions 2.8 and 3.0.

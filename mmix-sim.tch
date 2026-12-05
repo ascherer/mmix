@@ -299,9 +299,9 @@ void print_line(
 @z
 
 @x [45]
-  char buf[11];
+  char buf[17];
 @y
-  @+ char buf[11];
+  @+ char buf[17];
 @z
 
 @x [47]
@@ -575,6 +575,12 @@ but \.{TRIP}, \.{TRAP}, and \.{RESUME}.
 @z
 
 @x [108]
+ b.l&=-8; a=incr(b,8);
+@y
+ b.l&=-8;@+a=incr(b,8);
+@z
+
+@x [108]
 case Fwrite: g[rBB]=mmix_fwrite((unsigned char)zz,mb,ma,mmgetchars);@+break;
 @y
 case Fwrite: @/ g[rBB]=mmix_fwrite((unsigned char)zz,mb,ma,mmgetchars);@+break;
@@ -711,6 +717,11 @@ void scan_option(
 @y
 void scan_option(
 @-arg@> @-usage@> @-k@>
+@z
+@x [143]
+  register int k;
+@y
+@+register int k;
 @z
 @x [143]
   @=/* fall through */@>@;

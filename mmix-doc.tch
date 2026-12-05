@@ -28,6 +28,13 @@
 @r @ A programmer's introduction to \MMIX\ appears in ``Volume~1, Fascicle~1,''
 @z
 
+@x [7]
+\bull\<LDHT \$X,\$Y,\0 `load high tetra'.\>
+@y
+\ifx\undefined\eightpoint\else\vskip\baselineskip\fi
+\bull\<LDHT \$X,\$Y,\0 `load high tetra'.\>
+@z
+
 @x [9]
 \bull\<SUB \$X,\$Y,\0 `subtract'.\>
 @y
@@ -160,6 +167,13 @@ parallel with ordinary computation.
 $$\hbox spread-10pt{\tt\spaceskip .5em minus .1em
 @y
 $$\hbox spread-10pt{\tt\spaceskip .5em minus .1em \eighttt
+@z
+
+@x [38]
+The ropcode rules in the previous paragraphs should of course be understood to
+@y
+\ifx\undefined\eightpoint\else\vbox to 2.5\baselineskip{}\fi
+The ropcode rules in the previous paragraphs should of course be understood to
 @z
 
 @x [43]
