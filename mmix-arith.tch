@@ -128,23 +128,22 @@ The value of |exceptions| set by |scan_const| is not necessarily correct.
 The value of |exceptions| set by |scan_const| is not necessarily correct.
 @$p {MMIX-ARITH}70 \&{register} \&{char} ${}{*}{}$@>
 @z
-
-@x [70]
-@ @<Local variables for |scan_const|@>=
+@x [68]
+  @<Local variables for |scan_const|@>;
 @y
-@r @ @<Local variables for |scan_const|@>=
+@+@<Local variables for |scan_const|@>;
+@z
+
+@x [72]
+  goto make_it_infinite;
+@y
+make_it_infinite: exp=99999;@+ goto packit;
 @z
 
 @x [73]
   exp=0;
 @y
   @+ exp=0;
-@z
-
-@x [74]
-  p++;
-@y
-  @+ p++;
 @z
 
 @x [78]
@@ -165,6 +164,18 @@ by $10^{9k}$, for $36\ge k\ge-120$.
 @y
   @+ exp=-99999;@+ goto packit; @+
 @z
+@x [79]
+if (x<24) {
+ make_it_infinite: exp=99999;@+ goto packit;
+}
+@y
+if (x<24) goto make_it_infinite;
+@z
+@x [79]
+for (x=0;p<=q;p+=9) if (strncmp(p,"000000000",9)!=0) x=1;
+@y
+for (x=0;p<=q;p+=9) @+ if (strncmp(p,"000000000",9)!=0) x=1;
+@z
 
 @x [80]
 @ @<Put the 9-digit number...@>=
@@ -175,27 +186,15 @@ by $10^{9k}$, for $36\ge k\ge-120$.
 @z
 
 @x [82]
-  register tetra *p,*q; register int x,carry;
-@y
-  @+ register tetra *p,*q; register int x,carry;
-@z
-
-@x [82]
   { f->a--; f->dat[f->a]=carry;}
 @y
   {@+f->a--;@+f->dat[f->a]=carry;@+}
 @z
 
-@x [85]
-  octa yf,zf;
+@x [88]
+@ To convert floating point to fixed point, we use |fixit|.
 @y
-@+octa yf,zf;
-@z
-
-@x [86]
-  octa xf,zf;
-@y
-@+octa xf,zf;
+@r @ To convert floating point to fixed point, we use |fixit|.
 @z
 
 @x [91]
@@ -211,12 +210,6 @@ by $10^{9k}$, for $36\ge k\ge-120$.
   else switch (zt) {
 @z
 
-@x [93]
-  octa x,xf,yf,zf;
-@y
-@+octa x,xf,yf,zf;
-@z
-
 @x [94]
 if (ye>=ze) {
   exceptions|=E_BIT;@+return fpack(yf,ye,ys,ROUND_OFF);
@@ -225,6 +218,12 @@ if (ye>=ze) {
 if (ye>=ze) { @+
   exceptions|=E_BIT;@+return fpack(yf,ye,ys,ROUND_OFF); @+
 }
+@z
+
+@x [95]
+@ Here we are careful not to change the sign of |y|, because a remainder
+@y
+@r @ Here we are careful not to change the sign of |y|, because a remainder
 @z
 
 @x [96]
