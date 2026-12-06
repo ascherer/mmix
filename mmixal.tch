@@ -44,17 +44,16 @@ Binary operators come in two flavors, strong and weak. The strong ones
 @z
 
 @x [17]
-\bull \<label> |OCTA| \<expression list>
+@ The next pseudo-operations assemble bytes, wydes, tetrabytes, or
 @y
-\ifx\undefined\eightpoint \else \vfill \fi
-\bull \<label> |OCTA| \<expression list>
+@r @ The next pseudo-operations assemble bytes, wydes, tetrabytes, or
 @z
 
 @x [18]
-Here's how it works: Whenever a memory operation such as
+\MMIXAL\ also allows a two-operand form for memory operations such as
 @y
-\ifx\undefined\eightpoint \else \break \fi
-Here's how it works: Whenever a memory operation such as
+\ifx\undefined\eightpoint \else \vbox to 8\baselineskip {} \fi
+\MMIXAL\ also allows a two-operand form for memory operations such as
 @z
 
 @x [22]
@@ -665,10 +664,22 @@ p=operand_list;
 @$link {MMIXAL}58 \&{sym\_node} ${}{*}{}$@>
 @z
 
-@x [93]
+@x [94]
+acc=(octa){0, (unsigned char)*p};
+@y
+acc=(octa){0, (unsigned char)*p};@+
+@z
+
+@x [95]
   p++; acc.l=0; err("*null string is treated as zero");
 @y
   p++; @+ acc.l=0; @+ err("*null string is treated as zero");
+@z
+
+@x [97]
+  @=/* fall through */@>@;
+@y
+@+@=/* fall through */@>@;
 @z
 
 @x [98]

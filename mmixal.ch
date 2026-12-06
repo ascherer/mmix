@@ -1202,7 +1202,7 @@ for (;isxdigit(*p);p++) {
 @x [92] l.2421 Compound literal.
 acc.h=0, acc.l=(unsigned char)*p;
 @y
-acc=(octa){0, (unsigned char)*p};@+
+acc=(octa){0, (unsigned char)*p};
 @z
 
 @x [92] l.2423 Reshuffle sections.
@@ -1213,7 +1213,7 @@ goto constant_found;
 @x [93] l.2426 Compound literal.
 acc.h=0, acc.l=(unsigned char)*p;
 @y
-acc=(octa){0, (unsigned char)*p};@+
+acc=(octa){0, (unsigned char)*p};
 @z
 
 @x [93] l.2432 Reshuffle sections.
