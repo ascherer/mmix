@@ -9,8 +9,8 @@
 
 \ifpdf \ifx\undefined\eightpoint \input pdfwebtocfront \else
 {\eightpoint \let\ninett=\eighttt \editorsnote \vskip7mm}
-\def\contentspagenumber{150}
-\pageno=151
+\def\contentspagenumber{148}
+\pageno=149
 \fi \fi
 @z
 

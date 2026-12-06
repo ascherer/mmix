@@ -35,17 +35,10 @@
 \bull\<LDHT \$X,\$Y,\0 `load high tetra'.\>
 @z
 
-@x [9]
-\bull\<SUB \$X,\$Y,\0 `subtract'.\>
-@y
-\ifx\undefined\eightpoint\else\vbox to10cm{}\fi
-\bull\<SUB \$X,\$Y,\0 `subtract'.\>
-@z
-
 @x [10]
 \bull\<NAND \$X,\$Y,\0 `bitwise not-and'.\>
 @y
-\ifx\undefined\eightpoint\else\vbox to2.6cm{}\fi
+\ifx\undefined\eightpoint\else\vbox to 7\baselineskip{}\fi
 \bull\<NAND \$X,\$Y,\0 `bitwise not-and'.\>
 @z
 
@@ -56,7 +49,7 @@
      \<SETML \$X,YZ `set to medium low wyde';
 @z
 
-@x [16]
+@x [14]
 @ \MMIX\ knows several ways to shift a register left or right
 @y
 @r @ \MMIX\ knows several ways to shift a register left or right
@@ -90,7 +83,7 @@ When an octabyte represents a floating point number
 @x [22]
 \bull\<FMUL \$X,\$Y,\$Z `floating multiply'.\>
 @y
-\ifx\undefined\eightpoint\else\vbox to1.1cm{}\fi
+\ifx\undefined\eightpoint\else\vbox to 2.5\baselineskip{}\fi
 \bull\<FMUL \$X,\$Y,\$Z `floating multiply'.\>
 @z
 
@@ -151,7 +144,7 @@ parallel with ordinary computation.
 parallel with ordinary computation.
 @z
 
-@x [37]
+@x [36]
 @ A \.{TRAP} instruction interrupts the computation essentially
 @y
 \ifx\undefined\eightpoint\else\vbox to6cm{}\fi
@@ -168,6 +161,12 @@ $$\hbox spread-10pt{\tt\spaceskip .5em minus .1em
 @y
 $$\hbox spread-10pt{\tt\spaceskip .5em minus .1em \eighttt
 @z
+@x [37]
+The rules of\/ \MMIX\ are rigged
+@y
+\ifx\undefined\eightpoint\else\vbox to3cm{}\fi
+The rules of\/ \MMIX\ are rigged
+@z
 
 @x [38]
 The ropcode rules in the previous paragraphs should of course be understood to
@@ -180,6 +179,12 @@ The ropcode rules in the previous paragraphs should of course be understood to
 &\field88&&\field{24}{24}&&\field{32}{32}\cr
 @y
 &\field88&&\field{18}{24}&&\field{26}{32}\cr
+@z
+@x [43]
+The \.{UNSAVE} instruction goes the other way, restoring all the
+@y
+\ifx\undefined\eightpoint\else\vbox to 2.5\baselineskip{}\fi
+The \.{UNSAVE} instruction goes the other way, restoring all the
 @z
 
 @x [45]
