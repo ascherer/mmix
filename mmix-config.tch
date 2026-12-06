@@ -74,12 +74,6 @@ $$\begingroup\ninepoint
 @d panic(x,...) {@+fprintf(stderr,
 @z
 
-@x [10]
-  static char buffer[BUF_SIZE]; /* input lines go here */
-@y
-  @+ static char buffer[BUF_SIZE]; /* input lines go here */
-@z
-
 @x [11]
 @ The |get_int| routine is called when we wish to input a decimal value.
 @y
@@ -183,13 +177,6 @@ read from the |CPV| table.)
 @ @-ppol@> @<Sub...@>=
 @z
 
-@x [22]
-  else token_prescanned=true; /* oops, we should rescan that token */
-}
-@y
-  else token_prescanned=true; /* oops, we should rescan that token */
-}
-@z
 @x [23]
 @ @<Sub...@>=
 @y
