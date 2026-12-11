@@ -217,10 +217,10 @@ while (true) {
                      cur_loc.h,cur_loc.l);
 @z
 
-@x [12] l.273 Redundant; comes from 'mmix-pipe.h'.
+@x [12] l.273 Redundant; comes from 'mmix-pipe.h'. Compound literal instead.
 @d rQ 16
-
 @y
+@d seven_octa (octa){0,7}
 @z
 
 @x [12] l.276 Use 'panic' macro.
@@ -369,7 +369,6 @@ static octa sl3(y) /* shift left by 3 bits */
 @ @<Glob...@>=
 static bool silent=false;
 static bool bad_address;
-static octa seven_octa={0,7};
 @z
 
 @x [21] l.505 Change from MMIX home.
