@@ -284,6 +284,12 @@ while (true) {
   @/@t\4@>@<Cases for interaction@>@;
 @z
 
+@x [15] l.417 Use compound literal
+  if (bp.h==(tetra)-1 && bp.l==(tetra)-1) printf("\n");
+@y
+  if (bp.h==neg_one.h && bp.l==neg_one.l) printf("\n");
+@z
+
 @x [15] l.424 Change from MMIX home.
     g[rK].o.h&=-2; /* disable interrupts on |P_BIT| */
 @y
