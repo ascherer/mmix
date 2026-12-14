@@ -52,7 +52,7 @@ Binary operators come in two flavors, strong and weak. The strong ones
 @x [18]
 \MMIXAL\ also allows a two-operand form for memory operations such as
 @y
-\ifx\undefined\eightpoint \else \vbox to 8\baselineskip {} \fi
+\ifx\undefined\eightpoint \else \vbox to 2.5\baselineskip {} \fi
 \MMIXAL\ also allows a two-operand form for memory operations such as
 @z
 
