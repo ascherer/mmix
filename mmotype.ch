@@ -47,8 +47,7 @@ int main(
   register int j,delta,postamble=0;
   register char *p;
 @y
-  register int j,delta;
-  register char *p;
+  register int j;
   bool postamble=false;
 @z
 
@@ -192,6 +191,12 @@ byte read_byte(void)
 @<Glob...@>=
 @z
 
+@x [13] l.167 Localize local variable.
+ loop:@+if (buf[0]==mm) switch (buf[1]) {
+@y
+ loop:@+if (buf[0]==mm) switch (buf[1]) { @+int delta;
+@z
+
 @x [13] l.172 Fix glitch with 'cweave -f'.
    @t\4@>@<Cases for lopcodes in the main loop@>@;
 @y
@@ -237,6 +242,12 @@ cur_loc=zero_octa;
 @y
    cur_file=y;
    for (j=z;j>0;j--) read_tet();
+@z
+
+@x [20] l.270 Localize local variable.
+ }@+else {
+@y
+ }@+else { @+register char *p;
 @z
 
 @x [20] l.281 Simpler code.
